@@ -1,3 +1,7 @@
+// =====================================
+// DEBBIE JEAN BACO - PORTFOLIO
+// =====================================
+
 const modeToggle = document.getElementById("modeToggle");
 const magicWorld = document.getElementById("magicWorld");
 const exitMagic = document.getElementById("exitMagic");
@@ -12,18 +16,25 @@ const navLinks = document.getElementById("navLinks");
 
 const magicGreeting = document.querySelector(".magic-greeting");
 
-let greetingTimer;
+let greetingTimer = null;
 
 
 // =====================================
 // INITIAL SETTINGS
 // =====================================
 
-if (magicPortrait) magicPortrait.style.display = "none";
+if (magicPortrait) {
+    magicPortrait.style.display = "none";
+}
 
-if (magicWorld) magicWorld.inert = true;
+if (magicWorld) {
+    magicWorld.inert = true;
+    magicWorld.setAttribute("aria-hidden", "true");
+}
 
-if (fairyMusic) fairyMusic.volume = 0.30;
+if (fairyMusic) {
+    fairyMusic.volume = 0.30;
+}
 
 
 // =====================================
@@ -31,20 +42,41 @@ if (fairyMusic) fairyMusic.volume = 0.30;
 // =====================================
 
 function startMusic() {
+
     if (!fairyMusic) return;
 
     fairyMusic.volume = 0.30;
+    fairyMusic.loop = true;
 
-    fairyMusic.play().catch(error => {
-        console.log("Music playback error:", error);
-    });
+    const playAttempt = fairyMusic.play();
+
+    if (playAttempt !== undefined) {
+
+        playAttempt
+            .then(() => {
+                console.log("Debbieverse music is playing!");
+            })
+            .catch(error => {
+                console.error(
+                    "Music could not play. Check the audio filename, format, and path:",
+                    error
+                );
+            });
+
+    }
 }
 
 function stopMusic() {
+
     if (!fairyMusic) return;
 
     fairyMusic.pause();
-    fairyMusic.currentTime = 0;
+
+    try {
+        fairyMusic.currentTime = 0;
+    } catch (error) {
+        console.log("Audio is not ready to reset yet.");
+    }
 }
 
 
@@ -53,15 +85,21 @@ function stopMusic() {
 // =====================================
 
 function showWelcome() {
+
     if (!magicGreeting) return;
 
     clearTimeout(greetingTimer);
 
     magicGreeting.classList.add("show");
 
+    // Keep the welcome message visible for 15 seconds
+
     greetingTimer = setTimeout(() => {
+
         magicGreeting.classList.remove("show");
-    }, 6000);
+
+    }, 15000);
+
 }
 
 
@@ -70,6 +108,7 @@ function showWelcome() {
 // =====================================
 
 function enterDebbieverse() {
+
     if (!magicWorld) return;
 
     document.body.classList.add("magic-on");
@@ -79,17 +118,29 @@ function enterDebbieverse() {
     magicWorld.setAttribute("aria-hidden", "false");
     magicWorld.inert = false;
 
-    if (normalPortrait) normalPortrait.style.display = "none";
-    if (magicPortrait) magicPortrait.style.display = "block";
+    // Switch portraits
+
+    if (normalPortrait) {
+        normalPortrait.style.display = "none";
+    }
+
+    if (magicPortrait) {
+        magicPortrait.style.display = "block";
+    }
+
+    // Update toggle button
 
     if (modeToggle) {
         modeToggle.setAttribute("aria-pressed", "true");
     }
 
+    // Start music and welcome message
+
     startMusic();
     showWelcome();
 
     console.log("Welcome to Debbieverse!");
+
 }
 
 
@@ -98,6 +149,7 @@ function enterDebbieverse() {
 // =====================================
 
 function exitDebbieverse() {
+
     if (!magicWorld) return;
 
     document.body.classList.remove("magic-on");
@@ -113,8 +165,17 @@ function exitDebbieverse() {
         magicGreeting.classList.remove("show");
     }
 
-    if (magicPortrait) magicPortrait.style.display = "none";
-    if (normalPortrait) normalPortrait.style.display = "block";
+    // Restore Professional Mode portrait
+
+    if (magicPortrait) {
+        magicPortrait.style.display = "none";
+    }
+
+    if (normalPortrait) {
+        normalPortrait.style.display = "block";
+    }
+
+    // Stop music
 
     stopMusic();
 
@@ -123,6 +184,7 @@ function exitDebbieverse() {
     }
 
     console.log("Debbieverse turned off.");
+
 }
 
 
@@ -131,15 +193,21 @@ function exitDebbieverse() {
 // =====================================
 
 if (modeToggle) {
+
     modeToggle.addEventListener("click", () => {
 
         if (magicWorld && magicWorld.classList.contains("active")) {
+
             exitDebbieverse();
+
         } else {
+
             enterDebbieverse();
+
         }
 
     });
+
 }
 
 
@@ -199,15 +267,21 @@ const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches;
 
-if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+if (
+    prefersReducedMotion ||
+    !("IntersectionObserver" in window)
+) {
 
     revealElements.forEach(element => {
+
         element.classList.add("reveal-item", "is-visible");
+
     });
 
 } else {
 
     const revealObserver = new IntersectionObserver(
+
         (entries, observer) => {
 
             entries.forEach(entry => {
@@ -223,10 +297,12 @@ if (prefersReducedMotion || !("IntersectionObserver" in window)) {
             });
 
         },
+
         {
             threshold: 0.12,
             rootMargin: "0px 0px -40px 0px"
         }
+
     );
 
     revealElements.forEach(element => {
@@ -251,16 +327,16 @@ document.addEventListener("keydown", event => {
         magicWorld &&
         magicWorld.classList.contains("active")
     ) {
+
         exitDebbieverse();
+
     }
 
 });
 
-console.log("Debbie Jean Baco Portfolio is ready!");
-
 
 // =====================================
-// CONTACT ENVELOPE ANIMATION
+// CONTACT ENVELOPE
 // =====================================
 
 const contactEnvelope = document.getElementById("contactEnvelope");
@@ -271,7 +347,9 @@ const letterText =
     "Thank you for stopping by! Every idea starts with a little imagination. I believe in creating meaningful things, learning along the way, and turning creative ideas into something wonderful. Hope to work with you someday!";
 
 let typingTimer = null;
+let envelopeDelayTimer = null;
 let letterStarted = false;
+let envelopeStarted = false;
 
 
 // =====================================
@@ -285,6 +363,7 @@ function typeLetter() {
     letterStarted = true;
 
     letterMessage.textContent = "";
+    letterMessage.classList.remove("finished");
 
     if (letterHeart) {
         letterHeart.classList.remove("show");
@@ -300,7 +379,10 @@ function typeLetter() {
 
             index++;
 
-            typingTimer = setTimeout(typeNextCharacter, 45);
+            typingTimer = setTimeout(
+                typeNextCharacter,
+                45
+            );
 
         } else {
 
@@ -317,47 +399,70 @@ function typeLetter() {
     }
 
     typeNextCharacter();
+
 }
 
 
 // =====================================
-// OPEN ENVELOPE WHEN VISIBLE
+// OPEN CONTACT ENVELOPE
 // =====================================
 
 function openContactEnvelope() {
 
-    if (!contactEnvelope || !letterMessage || letterStarted) return;
+    if (
+        !contactEnvelope ||
+        !letterMessage ||
+        envelopeStarted
+    ) return;
 
-    // Reset the message
+    envelopeStarted = true;
+
     clearTimeout(typingTimer);
+    clearTimeout(envelopeDelayTimer);
 
     letterMessage.textContent = "";
+    letterMessage.classList.remove("finished");
 
     if (letterHeart) {
         letterHeart.classList.remove("show");
     }
 
-    // STEP 1: Open the envelope
-    contactEnvelope.classList.add("is-open");
+    console.log("Envelope is waiting to open...");
 
-    console.log("Envelope opened!");
+    // STEP 1: Wait five seconds
 
-    // STEP 2: Allow the letter to slide out
-    // STEP 3: Start typing after the movement
-    setTimeout(() => {
+    envelopeDelayTimer = setTimeout(() => {
 
-        typeLetter();
+        // STEP 2: Open the envelope flap
 
-    }, 7000);
+        contactEnvelope.classList.add("is-open");
+
+        console.log("Envelope flap is opening...");
+
+        // STEP 3: Allow the paper to slide out
+        // STEP 4: Start typing after the movement
+
+        setTimeout(() => {
+
+            typeLetter();
+
+        }, 7000);
+
+    }, 5000);
 
 }
 
+
+// =====================================
+// ENVELOPE SCROLL DETECTION
+// =====================================
 
 if (contactEnvelope && letterMessage) {
 
     contactEnvelope.classList.remove("is-open");
 
     letterMessage.textContent = "";
+    letterMessage.classList.remove("finished");
 
     if (letterHeart) {
         letterHeart.classList.remove("show");
@@ -375,7 +480,10 @@ if (contactEnvelope && letterMessage) {
 
                 entries.forEach(entry => {
 
-                    if (entry.isIntersecting && !letterStarted) {
+                    if (
+                        entry.isIntersecting &&
+                        !envelopeStarted
+                    ) {
 
                         openContactEnvelope();
 
@@ -399,3 +507,6 @@ if (contactEnvelope && letterMessage) {
     }
 
 }
+
+
+console.log("Debbie Jean Baco Portfolio is ready!");
