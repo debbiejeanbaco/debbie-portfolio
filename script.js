@@ -98,7 +98,7 @@ function showWelcome() {
 
         magicGreeting.classList.remove("show");
 
-    }, 15000);
+    }, 5000);
 
 }
 
@@ -446,9 +446,9 @@ function openContactEnvelope() {
 
             typeLetter();
 
-        }, 7000);
+        }, 5000);
 
-    }, 5000);
+    }, 3000);
 
 }
 
