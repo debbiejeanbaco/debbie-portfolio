@@ -1354,3 +1354,174 @@ body.magic-on #contactEnvelope .letter-decoration {
         width: 85px;
     }
 }
+/* =====================================
+   PORTFOLIO REPAIR - HTML/CSS MATCH
+===================================== */
+
+/* PROFESSIONAL AND DEBBIEVERSE PORTRAITS */
+
+.portrait-wrap {
+    width: 100%;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.profile-image {
+    display: block;
+    width: min(100%, 390px);
+    height: 440px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 180px 180px 35px 35px;
+    border: 8px solid white;
+    box-shadow: 0 15px 45px #c45c8730;
+    position: relative;
+    z-index: 2;
+}
+
+#magicPortrait {
+    object-fit: contain;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* Keep the Debbieverse portrait hidden in Professional Mode */
+body:not(.magic-on) #magicPortrait {
+    display: none !important;
+}
+
+body.magic-on #normalPortrait {
+    display: none !important;
+}
+
+body.magic-on #magicPortrait {
+    display: block !important;
+    width: min(100%, 390px);
+    height: 440px;
+    transform: none;
+}
+
+/* NAVIGATION BUTTON */
+
+.mode-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    border: 1px solid var(--pink-medium);
+    border-radius: 30px;
+    background: white;
+    color: var(--pink-dark);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+    z-index: 600;
+}
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 27px;
+}
+
+/* PROJECT TAGS */
+
+.project-tag {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 25px;
+    background: #fff0f6;
+    color: var(--pink-dark);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* DEBBIEVERSE OVERLAY */
+
+#magicWorld {
+    pointer-events: none;
+}
+
+#magicWorld.active {
+    pointer-events: auto;
+}
+
+#magicWorld:not(.active) {
+    visibility: hidden;
+    opacity: 0;
+}
+
+/* EXIT BUTTON */
+
+#exitMagic {
+    position: fixed;
+    z-index: 511;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 13px 24px;
+    border: 1px solid white;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #ef78aa, #d83e83);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    pointer-events: auto;
+    white-space: nowrap;
+}
+
+/* SMALLER FLYING FAIRY */
+
+#magicWorld .fairy-character {
+    position: absolute !important;
+    width: 90px !important;
+    height: auto !important;
+    max-width: 22vw;
+    left: 0;
+    top: 0;
+    z-index: 503;
+    pointer-events: none;
+    animation: fairyJourney 22s linear infinite !important;
+    will-change: transform;
+}
+
+@media (max-width: 600px) {
+    .portrait-wrap {
+        min-height: 350px;
+    }
+
+    .profile-image,
+    body.magic-on #magicPortrait {
+        width: min(100%, 310px);
+        height: 350px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    #magicWorld .fairy-character {
+        width: 65px !important;
+    }
+}
+
+/* FLOWER CURSOR - match uppercase filename */
+
+button,
+.button,
+input[type="button"],
+input[type="submit"],
+[role="button"] {
+    cursor: url("flower-cursor.PNG") 16 16, pointer;
+}
